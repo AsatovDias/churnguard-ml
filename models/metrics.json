@@ -1,0 +1,1065 @@
+{
+  "model_version": "0.1.0",
+  "dataset": {
+    "total_rows": 7043,
+    "train_rows": 5634,
+    "test_rows": 1409,
+    "churn_rate": 0.2654
+  },
+  "baseline_logistic_regression": {
+    "cv_5fold": {
+      "roc_auc": 0.8449,
+      "pr_auc": 0.6546,
+      "f1": 0.6287,
+      "precision": 0.5175,
+      "recall": 0.8007
+    },
+    "test_holdout": {
+      "roc_auc": 0.8416,
+      "pr_auc": 0.6324,
+      "f1": 0.6149,
+      "precision": 0.506,
+      "recall": 0.7834
+    }
+  },
+  "lightgbm_classifier": {
+    "cv_5fold": {
+      "roc_auc": 0.8466,
+      "pr_auc": 0.662,
+      "f1": 0.6317,
+      "precision": 0.5318,
+      "recall": 0.7779
+    },
+    "test_holdout": {
+      "roc_auc": 0.8439,
+      "pr_auc": 0.6619,
+      "f1": 0.6217,
+      "precision": 0.5188,
+      "recall": 0.7754
+    },
+    "test_holdout_at_optimal_threshold": {
+      "roc_auc": 0.8439,
+      "pr_auc": 0.6619,
+      "f1": 0.6303,
+      "precision": 0.5126,
+      "recall": 0.8182
+    }
+  },
+  "business_roi": {
+    "assumptions": {
+      "ltv_usd": 500.0,
+      "offer_cost_usd": 50.0,
+      "acceptance_rate": 0.4
+    },
+    "optimal_threshold_from_cv": 0.46,
+    "test_holdout_comparison": [
+      {
+        "strategy": "No Model (0% targeted)",
+        "threshold": null,
+        "targeted_customers": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "gross_saved_usd": 0.0,
+        "campaign_cost_usd": 0.0,
+        "net_profit_usd": 0.0,
+        "roi_pct": 0.0
+      },
+      {
+        "threshold": 0.5,
+        "targeted_customers": 559,
+        "true_positives": 290,
+        "false_positives": 269,
+        "gross_saved_usd": 58000.0,
+        "campaign_cost_usd": 27950.0,
+        "net_profit_usd": 30050.0,
+        "roi_pct": 107.5,
+        "strategy": "Default Threshold (0.50)"
+      },
+      {
+        "threshold": 0.46,
+        "targeted_customers": 597,
+        "true_positives": 306,
+        "false_positives": 291,
+        "gross_saved_usd": 61200.0,
+        "campaign_cost_usd": 29850.0,
+        "net_profit_usd": 31350.0,
+        "roi_pct": 105.0,
+        "strategy": "Profit-Optimized (0.46)"
+      }
+    ],
+    "test_profit_curve": [
+      {
+        "threshold": 0.05,
+        "targeted_customers": 1152,
+        "true_positives": 372,
+        "false_positives": 780,
+        "gross_saved_usd": 74400.0,
+        "campaign_cost_usd": 57600.0,
+        "net_profit_usd": 16800.0,
+        "roi_pct": 29.2
+      },
+      {
+        "threshold": 0.06,
+        "targeted_customers": 1129,
+        "true_positives": 372,
+        "false_positives": 757,
+        "gross_saved_usd": 74400.0,
+        "campaign_cost_usd": 56450.0,
+        "net_profit_usd": 17950.0,
+        "roi_pct": 31.8
+      },
+      {
+        "threshold": 0.07,
+        "targeted_customers": 1105,
+        "true_positives": 371,
+        "false_positives": 734,
+        "gross_saved_usd": 74200.0,
+        "campaign_cost_usd": 55250.0,
+        "net_profit_usd": 18950.0,
+        "roi_pct": 34.3
+      },
+      {
+        "threshold": 0.08,
+        "targeted_customers": 1074,
+        "true_positives": 369,
+        "false_positives": 705,
+        "gross_saved_usd": 73800.0,
+        "campaign_cost_usd": 53700.0,
+        "net_profit_usd": 20100.0,
+        "roi_pct": 37.4
+      },
+      {
+        "threshold": 0.09,
+        "targeted_customers": 1054,
+        "true_positives": 366,
+        "false_positives": 688,
+        "gross_saved_usd": 73200.0,
+        "campaign_cost_usd": 52700.0,
+        "net_profit_usd": 20500.0,
+        "roi_pct": 38.9
+      },
+      {
+        "threshold": 0.1,
+        "targeted_customers": 1037,
+        "true_positives": 364,
+        "false_positives": 673,
+        "gross_saved_usd": 72800.0,
+        "campaign_cost_usd": 51850.0,
+        "net_profit_usd": 20950.0,
+        "roi_pct": 40.4
+      },
+      {
+        "threshold": 0.11,
+        "targeted_customers": 1024,
+        "true_positives": 362,
+        "false_positives": 662,
+        "gross_saved_usd": 72400.0,
+        "campaign_cost_usd": 51200.0,
+        "net_profit_usd": 21200.0,
+        "roi_pct": 41.4
+      },
+      {
+        "threshold": 0.12,
+        "targeted_customers": 1002,
+        "true_positives": 360,
+        "false_positives": 642,
+        "gross_saved_usd": 72000.0,
+        "campaign_cost_usd": 50100.0,
+        "net_profit_usd": 21900.0,
+        "roi_pct": 43.7
+      },
+      {
+        "threshold": 0.13,
+        "targeted_customers": 986,
+        "true_positives": 360,
+        "false_positives": 626,
+        "gross_saved_usd": 72000.0,
+        "campaign_cost_usd": 49300.0,
+        "net_profit_usd": 22700.0,
+        "roi_pct": 46.0
+      },
+      {
+        "threshold": 0.14,
+        "targeted_customers": 969,
+        "true_positives": 358,
+        "false_positives": 611,
+        "gross_saved_usd": 71600.0,
+        "campaign_cost_usd": 48450.0,
+        "net_profit_usd": 23150.0,
+        "roi_pct": 47.8
+      },
+      {
+        "threshold": 0.15,
+        "targeted_customers": 956,
+        "true_positives": 357,
+        "false_positives": 599,
+        "gross_saved_usd": 71400.0,
+        "campaign_cost_usd": 47800.0,
+        "net_profit_usd": 23600.0,
+        "roi_pct": 49.4
+      },
+      {
+        "threshold": 0.16,
+        "targeted_customers": 937,
+        "true_positives": 356,
+        "false_positives": 581,
+        "gross_saved_usd": 71200.0,
+        "campaign_cost_usd": 46850.0,
+        "net_profit_usd": 24350.0,
+        "roi_pct": 52.0
+      },
+      {
+        "threshold": 0.17,
+        "targeted_customers": 924,
+        "true_positives": 354,
+        "false_positives": 570,
+        "gross_saved_usd": 70800.0,
+        "campaign_cost_usd": 46200.0,
+        "net_profit_usd": 24600.0,
+        "roi_pct": 53.2
+      },
+      {
+        "threshold": 0.18,
+        "targeted_customers": 914,
+        "true_positives": 352,
+        "false_positives": 562,
+        "gross_saved_usd": 70400.0,
+        "campaign_cost_usd": 45700.0,
+        "net_profit_usd": 24700.0,
+        "roi_pct": 54.0
+      },
+      {
+        "threshold": 0.19,
+        "targeted_customers": 901,
+        "true_positives": 351,
+        "false_positives": 550,
+        "gross_saved_usd": 70200.0,
+        "campaign_cost_usd": 45050.0,
+        "net_profit_usd": 25150.0,
+        "roi_pct": 55.8
+      },
+      {
+        "threshold": 0.2,
+        "targeted_customers": 882,
+        "true_positives": 350,
+        "false_positives": 532,
+        "gross_saved_usd": 70000.0,
+        "campaign_cost_usd": 44100.0,
+        "net_profit_usd": 25900.0,
+        "roi_pct": 58.7
+      },
+      {
+        "threshold": 0.21,
+        "targeted_customers": 866,
+        "true_positives": 349,
+        "false_positives": 517,
+        "gross_saved_usd": 69800.0,
+        "campaign_cost_usd": 43300.0,
+        "net_profit_usd": 26500.0,
+        "roi_pct": 61.2
+      },
+      {
+        "threshold": 0.22,
+        "targeted_customers": 854,
+        "true_positives": 348,
+        "false_positives": 506,
+        "gross_saved_usd": 69600.0,
+        "campaign_cost_usd": 42700.0,
+        "net_profit_usd": 26900.0,
+        "roi_pct": 63.0
+      },
+      {
+        "threshold": 0.23,
+        "targeted_customers": 845,
+        "true_positives": 348,
+        "false_positives": 497,
+        "gross_saved_usd": 69600.0,
+        "campaign_cost_usd": 42250.0,
+        "net_profit_usd": 27350.0,
+        "roi_pct": 64.7
+      },
+      {
+        "threshold": 0.24,
+        "targeted_customers": 837,
+        "true_positives": 348,
+        "false_positives": 489,
+        "gross_saved_usd": 69600.0,
+        "campaign_cost_usd": 41850.0,
+        "net_profit_usd": 27750.0,
+        "roi_pct": 66.3
+      },
+      {
+        "threshold": 0.25,
+        "targeted_customers": 826,
+        "true_positives": 347,
+        "false_positives": 479,
+        "gross_saved_usd": 69400.0,
+        "campaign_cost_usd": 41300.0,
+        "net_profit_usd": 28100.0,
+        "roi_pct": 68.0
+      },
+      {
+        "threshold": 0.26,
+        "targeted_customers": 817,
+        "true_positives": 345,
+        "false_positives": 472,
+        "gross_saved_usd": 69000.0,
+        "campaign_cost_usd": 40850.0,
+        "net_profit_usd": 28150.0,
+        "roi_pct": 68.9
+      },
+      {
+        "threshold": 0.27,
+        "targeted_customers": 803,
+        "true_positives": 343,
+        "false_positives": 460,
+        "gross_saved_usd": 68600.0,
+        "campaign_cost_usd": 40150.0,
+        "net_profit_usd": 28450.0,
+        "roi_pct": 70.9
+      },
+      {
+        "threshold": 0.28,
+        "targeted_customers": 791,
+        "true_positives": 340,
+        "false_positives": 451,
+        "gross_saved_usd": 68000.0,
+        "campaign_cost_usd": 39550.0,
+        "net_profit_usd": 28450.0,
+        "roi_pct": 71.9
+      },
+      {
+        "threshold": 0.29,
+        "targeted_customers": 777,
+        "true_positives": 339,
+        "false_positives": 438,
+        "gross_saved_usd": 67800.0,
+        "campaign_cost_usd": 38850.0,
+        "net_profit_usd": 28950.0,
+        "roi_pct": 74.5
+      },
+      {
+        "threshold": 0.3,
+        "targeted_customers": 768,
+        "true_positives": 338,
+        "false_positives": 430,
+        "gross_saved_usd": 67600.0,
+        "campaign_cost_usd": 38400.0,
+        "net_profit_usd": 29200.0,
+        "roi_pct": 76.0
+      },
+      {
+        "threshold": 0.31,
+        "targeted_customers": 753,
+        "true_positives": 336,
+        "false_positives": 417,
+        "gross_saved_usd": 67200.0,
+        "campaign_cost_usd": 37650.0,
+        "net_profit_usd": 29550.0,
+        "roi_pct": 78.5
+      },
+      {
+        "threshold": 0.32,
+        "targeted_customers": 744,
+        "true_positives": 334,
+        "false_positives": 410,
+        "gross_saved_usd": 66800.0,
+        "campaign_cost_usd": 37200.0,
+        "net_profit_usd": 29600.0,
+        "roi_pct": 79.6
+      },
+      {
+        "threshold": 0.33,
+        "targeted_customers": 733,
+        "true_positives": 333,
+        "false_positives": 400,
+        "gross_saved_usd": 66600.0,
+        "campaign_cost_usd": 36650.0,
+        "net_profit_usd": 29950.0,
+        "roi_pct": 81.7
+      },
+      {
+        "threshold": 0.34,
+        "targeted_customers": 724,
+        "true_positives": 331,
+        "false_positives": 393,
+        "gross_saved_usd": 66200.0,
+        "campaign_cost_usd": 36200.0,
+        "net_profit_usd": 30000.0,
+        "roi_pct": 82.9
+      },
+      {
+        "threshold": 0.35,
+        "targeted_customers": 710,
+        "true_positives": 331,
+        "false_positives": 379,
+        "gross_saved_usd": 66200.0,
+        "campaign_cost_usd": 35500.0,
+        "net_profit_usd": 30700.0,
+        "roi_pct": 86.5
+      },
+      {
+        "threshold": 0.36,
+        "targeted_customers": 704,
+        "true_positives": 329,
+        "false_positives": 375,
+        "gross_saved_usd": 65800.0,
+        "campaign_cost_usd": 35200.0,
+        "net_profit_usd": 30600.0,
+        "roi_pct": 86.9
+      },
+      {
+        "threshold": 0.37,
+        "targeted_customers": 686,
+        "true_positives": 327,
+        "false_positives": 359,
+        "gross_saved_usd": 65400.0,
+        "campaign_cost_usd": 34300.0,
+        "net_profit_usd": 31100.0,
+        "roi_pct": 90.7
+      },
+      {
+        "threshold": 0.38,
+        "targeted_customers": 670,
+        "true_positives": 323,
+        "false_positives": 347,
+        "gross_saved_usd": 64600.0,
+        "campaign_cost_usd": 33500.0,
+        "net_profit_usd": 31100.0,
+        "roi_pct": 92.8
+      },
+      {
+        "threshold": 0.39,
+        "targeted_customers": 660,
+        "true_positives": 320,
+        "false_positives": 340,
+        "gross_saved_usd": 64000.0,
+        "campaign_cost_usd": 33000.0,
+        "net_profit_usd": 31000.0,
+        "roi_pct": 93.9
+      },
+      {
+        "threshold": 0.4,
+        "targeted_customers": 650,
+        "true_positives": 315,
+        "false_positives": 335,
+        "gross_saved_usd": 63000.0,
+        "campaign_cost_usd": 32500.0,
+        "net_profit_usd": 30500.0,
+        "roi_pct": 93.8
+      },
+      {
+        "threshold": 0.41,
+        "targeted_customers": 643,
+        "true_positives": 312,
+        "false_positives": 331,
+        "gross_saved_usd": 62400.0,
+        "campaign_cost_usd": 32150.0,
+        "net_profit_usd": 30250.0,
+        "roi_pct": 94.1
+      },
+      {
+        "threshold": 0.42,
+        "targeted_customers": 638,
+        "true_positives": 312,
+        "false_positives": 326,
+        "gross_saved_usd": 62400.0,
+        "campaign_cost_usd": 31900.0,
+        "net_profit_usd": 30500.0,
+        "roi_pct": 95.6
+      },
+      {
+        "threshold": 0.43,
+        "targeted_customers": 631,
+        "true_positives": 310,
+        "false_positives": 321,
+        "gross_saved_usd": 62000.0,
+        "campaign_cost_usd": 31550.0,
+        "net_profit_usd": 30450.0,
+        "roi_pct": 96.5
+      },
+      {
+        "threshold": 0.44,
+        "targeted_customers": 623,
+        "true_positives": 309,
+        "false_positives": 314,
+        "gross_saved_usd": 61800.0,
+        "campaign_cost_usd": 31150.0,
+        "net_profit_usd": 30650.0,
+        "roi_pct": 98.4
+      },
+      {
+        "threshold": 0.45,
+        "targeted_customers": 608,
+        "true_positives": 307,
+        "false_positives": 301,
+        "gross_saved_usd": 61400.0,
+        "campaign_cost_usd": 30400.0,
+        "net_profit_usd": 31000.0,
+        "roi_pct": 102.0
+      },
+      {
+        "threshold": 0.46,
+        "targeted_customers": 597,
+        "true_positives": 306,
+        "false_positives": 291,
+        "gross_saved_usd": 61200.0,
+        "campaign_cost_usd": 29850.0,
+        "net_profit_usd": 31350.0,
+        "roi_pct": 105.0
+      },
+      {
+        "threshold": 0.47,
+        "targeted_customers": 586,
+        "true_positives": 302,
+        "false_positives": 284,
+        "gross_saved_usd": 60400.0,
+        "campaign_cost_usd": 29300.0,
+        "net_profit_usd": 31100.0,
+        "roi_pct": 106.1
+      },
+      {
+        "threshold": 0.48,
+        "targeted_customers": 580,
+        "true_positives": 299,
+        "false_positives": 281,
+        "gross_saved_usd": 59800.0,
+        "campaign_cost_usd": 29000.0,
+        "net_profit_usd": 30800.0,
+        "roi_pct": 106.2
+      },
+      {
+        "threshold": 0.49,
+        "targeted_customers": 568,
+        "true_positives": 293,
+        "false_positives": 275,
+        "gross_saved_usd": 58600.0,
+        "campaign_cost_usd": 28400.0,
+        "net_profit_usd": 30200.0,
+        "roi_pct": 106.3
+      },
+      {
+        "threshold": 0.5,
+        "targeted_customers": 559,
+        "true_positives": 290,
+        "false_positives": 269,
+        "gross_saved_usd": 58000.0,
+        "campaign_cost_usd": 27950.0,
+        "net_profit_usd": 30050.0,
+        "roi_pct": 107.5
+      },
+      {
+        "threshold": 0.51,
+        "targeted_customers": 554,
+        "true_positives": 290,
+        "false_positives": 264,
+        "gross_saved_usd": 58000.0,
+        "campaign_cost_usd": 27700.0,
+        "net_profit_usd": 30300.0,
+        "roi_pct": 109.4
+      },
+      {
+        "threshold": 0.52,
+        "targeted_customers": 544,
+        "true_positives": 289,
+        "false_positives": 255,
+        "gross_saved_usd": 57800.0,
+        "campaign_cost_usd": 27200.0,
+        "net_profit_usd": 30600.0,
+        "roi_pct": 112.5
+      },
+      {
+        "threshold": 0.53,
+        "targeted_customers": 533,
+        "true_positives": 287,
+        "false_positives": 246,
+        "gross_saved_usd": 57400.0,
+        "campaign_cost_usd": 26650.0,
+        "net_profit_usd": 30750.0,
+        "roi_pct": 115.4
+      },
+      {
+        "threshold": 0.54,
+        "targeted_customers": 524,
+        "true_positives": 285,
+        "false_positives": 239,
+        "gross_saved_usd": 57000.0,
+        "campaign_cost_usd": 26200.0,
+        "net_profit_usd": 30800.0,
+        "roi_pct": 117.6
+      },
+      {
+        "threshold": 0.55,
+        "targeted_customers": 516,
+        "true_positives": 281,
+        "false_positives": 235,
+        "gross_saved_usd": 56200.0,
+        "campaign_cost_usd": 25800.0,
+        "net_profit_usd": 30400.0,
+        "roi_pct": 117.8
+      },
+      {
+        "threshold": 0.56,
+        "targeted_customers": 506,
+        "true_positives": 276,
+        "false_positives": 230,
+        "gross_saved_usd": 55200.0,
+        "campaign_cost_usd": 25300.0,
+        "net_profit_usd": 29900.0,
+        "roi_pct": 118.2
+      },
+      {
+        "threshold": 0.57,
+        "targeted_customers": 491,
+        "true_positives": 272,
+        "false_positives": 219,
+        "gross_saved_usd": 54400.0,
+        "campaign_cost_usd": 24550.0,
+        "net_profit_usd": 29850.0,
+        "roi_pct": 121.6
+      },
+      {
+        "threshold": 0.58,
+        "targeted_customers": 478,
+        "true_positives": 266,
+        "false_positives": 212,
+        "gross_saved_usd": 53200.0,
+        "campaign_cost_usd": 23900.0,
+        "net_profit_usd": 29300.0,
+        "roi_pct": 122.6
+      },
+      {
+        "threshold": 0.59,
+        "targeted_customers": 467,
+        "true_positives": 262,
+        "false_positives": 205,
+        "gross_saved_usd": 52400.0,
+        "campaign_cost_usd": 23350.0,
+        "net_profit_usd": 29050.0,
+        "roi_pct": 124.4
+      },
+      {
+        "threshold": 0.6,
+        "targeted_customers": 455,
+        "true_positives": 258,
+        "false_positives": 197,
+        "gross_saved_usd": 51600.0,
+        "campaign_cost_usd": 22750.0,
+        "net_profit_usd": 28850.0,
+        "roi_pct": 126.8
+      },
+      {
+        "threshold": 0.61,
+        "targeted_customers": 440,
+        "true_positives": 254,
+        "false_positives": 186,
+        "gross_saved_usd": 50800.0,
+        "campaign_cost_usd": 22000.0,
+        "net_profit_usd": 28800.0,
+        "roi_pct": 130.9
+      },
+      {
+        "threshold": 0.62,
+        "targeted_customers": 432,
+        "true_positives": 250,
+        "false_positives": 182,
+        "gross_saved_usd": 50000.0,
+        "campaign_cost_usd": 21600.0,
+        "net_profit_usd": 28400.0,
+        "roi_pct": 131.5
+      },
+      {
+        "threshold": 0.63,
+        "targeted_customers": 419,
+        "true_positives": 243,
+        "false_positives": 176,
+        "gross_saved_usd": 48600.0,
+        "campaign_cost_usd": 20950.0,
+        "net_profit_usd": 27650.0,
+        "roi_pct": 132.0
+      },
+      {
+        "threshold": 0.64,
+        "targeted_customers": 407,
+        "true_positives": 239,
+        "false_positives": 168,
+        "gross_saved_usd": 47800.0,
+        "campaign_cost_usd": 20350.0,
+        "net_profit_usd": 27450.0,
+        "roi_pct": 134.9
+      },
+      {
+        "threshold": 0.65,
+        "targeted_customers": 388,
+        "true_positives": 231,
+        "false_positives": 157,
+        "gross_saved_usd": 46200.0,
+        "campaign_cost_usd": 19400.0,
+        "net_profit_usd": 26800.0,
+        "roi_pct": 138.1
+      },
+      {
+        "threshold": 0.66,
+        "targeted_customers": 378,
+        "true_positives": 229,
+        "false_positives": 149,
+        "gross_saved_usd": 45800.0,
+        "campaign_cost_usd": 18900.0,
+        "net_profit_usd": 26900.0,
+        "roi_pct": 142.3
+      },
+      {
+        "threshold": 0.67,
+        "targeted_customers": 362,
+        "true_positives": 223,
+        "false_positives": 139,
+        "gross_saved_usd": 44600.0,
+        "campaign_cost_usd": 18100.0,
+        "net_profit_usd": 26500.0,
+        "roi_pct": 146.4
+      },
+      {
+        "threshold": 0.68,
+        "targeted_customers": 352,
+        "true_positives": 221,
+        "false_positives": 131,
+        "gross_saved_usd": 44200.0,
+        "campaign_cost_usd": 17600.0,
+        "net_profit_usd": 26600.0,
+        "roi_pct": 151.1
+      },
+      {
+        "threshold": 0.69,
+        "targeted_customers": 337,
+        "true_positives": 215,
+        "false_positives": 122,
+        "gross_saved_usd": 43000.0,
+        "campaign_cost_usd": 16850.0,
+        "net_profit_usd": 26150.0,
+        "roi_pct": 155.2
+      },
+      {
+        "threshold": 0.7,
+        "targeted_customers": 329,
+        "true_positives": 211,
+        "false_positives": 118,
+        "gross_saved_usd": 42200.0,
+        "campaign_cost_usd": 16450.0,
+        "net_profit_usd": 25750.0,
+        "roi_pct": 156.5
+      },
+      {
+        "threshold": 0.71,
+        "targeted_customers": 319,
+        "true_positives": 208,
+        "false_positives": 111,
+        "gross_saved_usd": 41600.0,
+        "campaign_cost_usd": 15950.0,
+        "net_profit_usd": 25650.0,
+        "roi_pct": 160.8
+      },
+      {
+        "threshold": 0.72,
+        "targeted_customers": 307,
+        "true_positives": 202,
+        "false_positives": 105,
+        "gross_saved_usd": 40400.0,
+        "campaign_cost_usd": 15350.0,
+        "net_profit_usd": 25050.0,
+        "roi_pct": 163.2
+      },
+      {
+        "threshold": 0.73,
+        "targeted_customers": 296,
+        "true_positives": 198,
+        "false_positives": 98,
+        "gross_saved_usd": 39600.0,
+        "campaign_cost_usd": 14800.0,
+        "net_profit_usd": 24800.0,
+        "roi_pct": 167.6
+      },
+      {
+        "threshold": 0.74,
+        "targeted_customers": 278,
+        "true_positives": 188,
+        "false_positives": 90,
+        "gross_saved_usd": 37600.0,
+        "campaign_cost_usd": 13900.0,
+        "net_profit_usd": 23700.0,
+        "roi_pct": 170.5
+      },
+      {
+        "threshold": 0.75,
+        "targeted_customers": 261,
+        "true_positives": 180,
+        "false_positives": 81,
+        "gross_saved_usd": 36000.0,
+        "campaign_cost_usd": 13050.0,
+        "net_profit_usd": 22950.0,
+        "roi_pct": 175.9
+      },
+      {
+        "threshold": 0.76,
+        "targeted_customers": 249,
+        "true_positives": 174,
+        "false_positives": 75,
+        "gross_saved_usd": 34800.0,
+        "campaign_cost_usd": 12450.0,
+        "net_profit_usd": 22350.0,
+        "roi_pct": 179.5
+      },
+      {
+        "threshold": 0.77,
+        "targeted_customers": 241,
+        "true_positives": 171,
+        "false_positives": 70,
+        "gross_saved_usd": 34200.0,
+        "campaign_cost_usd": 12050.0,
+        "net_profit_usd": 22150.0,
+        "roi_pct": 183.8
+      },
+      {
+        "threshold": 0.78,
+        "targeted_customers": 219,
+        "true_positives": 156,
+        "false_positives": 63,
+        "gross_saved_usd": 31200.0,
+        "campaign_cost_usd": 10950.0,
+        "net_profit_usd": 20250.0,
+        "roi_pct": 184.9
+      },
+      {
+        "threshold": 0.79,
+        "targeted_customers": 200,
+        "true_positives": 142,
+        "false_positives": 58,
+        "gross_saved_usd": 28400.0,
+        "campaign_cost_usd": 10000.0,
+        "net_profit_usd": 18400.0,
+        "roi_pct": 184.0
+      },
+      {
+        "threshold": 0.8,
+        "targeted_customers": 183,
+        "true_positives": 134,
+        "false_positives": 49,
+        "gross_saved_usd": 26800.0,
+        "campaign_cost_usd": 9150.0,
+        "net_profit_usd": 17650.0,
+        "roi_pct": 192.9
+      },
+      {
+        "threshold": 0.81,
+        "targeted_customers": 172,
+        "true_positives": 128,
+        "false_positives": 44,
+        "gross_saved_usd": 25600.0,
+        "campaign_cost_usd": 8600.0,
+        "net_profit_usd": 17000.0,
+        "roi_pct": 197.7
+      },
+      {
+        "threshold": 0.82,
+        "targeted_customers": 158,
+        "true_positives": 120,
+        "false_positives": 38,
+        "gross_saved_usd": 24000.0,
+        "campaign_cost_usd": 7900.0,
+        "net_profit_usd": 16100.0,
+        "roi_pct": 203.8
+      },
+      {
+        "threshold": 0.83,
+        "targeted_customers": 146,
+        "true_positives": 109,
+        "false_positives": 37,
+        "gross_saved_usd": 21800.0,
+        "campaign_cost_usd": 7300.0,
+        "net_profit_usd": 14500.0,
+        "roi_pct": 198.6
+      },
+      {
+        "threshold": 0.84,
+        "targeted_customers": 133,
+        "true_positives": 101,
+        "false_positives": 32,
+        "gross_saved_usd": 20200.0,
+        "campaign_cost_usd": 6650.0,
+        "net_profit_usd": 13550.0,
+        "roi_pct": 203.8
+      },
+      {
+        "threshold": 0.85,
+        "targeted_customers": 127,
+        "true_positives": 96,
+        "false_positives": 31,
+        "gross_saved_usd": 19200.0,
+        "campaign_cost_usd": 6350.0,
+        "net_profit_usd": 12850.0,
+        "roi_pct": 202.4
+      },
+      {
+        "threshold": 0.86,
+        "targeted_customers": 118,
+        "true_positives": 93,
+        "false_positives": 25,
+        "gross_saved_usd": 18600.0,
+        "campaign_cost_usd": 5900.0,
+        "net_profit_usd": 12700.0,
+        "roi_pct": 215.3
+      },
+      {
+        "threshold": 0.87,
+        "targeted_customers": 106,
+        "true_positives": 86,
+        "false_positives": 20,
+        "gross_saved_usd": 17200.0,
+        "campaign_cost_usd": 5300.0,
+        "net_profit_usd": 11900.0,
+        "roi_pct": 224.5
+      },
+      {
+        "threshold": 0.88,
+        "targeted_customers": 96,
+        "true_positives": 78,
+        "false_positives": 18,
+        "gross_saved_usd": 15600.0,
+        "campaign_cost_usd": 4800.0,
+        "net_profit_usd": 10800.0,
+        "roi_pct": 225.0
+      },
+      {
+        "threshold": 0.89,
+        "targeted_customers": 85,
+        "true_positives": 70,
+        "false_positives": 15,
+        "gross_saved_usd": 14000.0,
+        "campaign_cost_usd": 4250.0,
+        "net_profit_usd": 9750.0,
+        "roi_pct": 229.4
+      },
+      {
+        "threshold": 0.9,
+        "targeted_customers": 76,
+        "true_positives": 62,
+        "false_positives": 14,
+        "gross_saved_usd": 12400.0,
+        "campaign_cost_usd": 3800.0,
+        "net_profit_usd": 8600.0,
+        "roi_pct": 226.3
+      },
+      {
+        "threshold": 0.91,
+        "targeted_customers": 68,
+        "true_positives": 55,
+        "false_positives": 13,
+        "gross_saved_usd": 11000.0,
+        "campaign_cost_usd": 3400.0,
+        "net_profit_usd": 7600.0,
+        "roi_pct": 223.5
+      },
+      {
+        "threshold": 0.92,
+        "targeted_customers": 55,
+        "true_positives": 45,
+        "false_positives": 10,
+        "gross_saved_usd": 9000.0,
+        "campaign_cost_usd": 2750.0,
+        "net_profit_usd": 6250.0,
+        "roi_pct": 227.3
+      },
+      {
+        "threshold": 0.93,
+        "targeted_customers": 45,
+        "true_positives": 40,
+        "false_positives": 5,
+        "gross_saved_usd": 8000.0,
+        "campaign_cost_usd": 2250.0,
+        "net_profit_usd": 5750.0,
+        "roi_pct": 255.6
+      },
+      {
+        "threshold": 0.94,
+        "targeted_customers": 24,
+        "true_positives": 20,
+        "false_positives": 4,
+        "gross_saved_usd": 4000.0,
+        "campaign_cost_usd": 1200.0,
+        "net_profit_usd": 2800.0,
+        "roi_pct": 233.3
+      },
+      {
+        "threshold": 0.95,
+        "targeted_customers": 10,
+        "true_positives": 10,
+        "false_positives": 0,
+        "gross_saved_usd": 2000.0,
+        "campaign_cost_usd": 500.0,
+        "net_profit_usd": 1500.0,
+        "roi_pct": 300.0
+      }
+    ]
+  },
+  "global_shap_top_15": [
+    {
+      "feature": "Contract_Month-to-month",
+      "mean_abs_shap": 0.7317
+    },
+    {
+      "feature": "tenure_to_charges_ratio",
+      "mean_abs_shap": 0.4229
+    },
+    {
+      "feature": "OnlineSecurity_No",
+      "mean_abs_shap": 0.2516
+    },
+    {
+      "feature": "tenure",
+      "mean_abs_shap": 0.1797
+    },
+    {
+      "feature": "Contract_Two year",
+      "mean_abs_shap": 0.1745
+    },
+    {
+      "feature": "PaymentMethod_Electronic check",
+      "mean_abs_shap": 0.1634
+    },
+    {
+      "feature": "InternetService_Fiber optic",
+      "mean_abs_shap": 0.15
+    },
+    {
+      "feature": "TechSupport_No",
+      "mean_abs_shap": 0.1489
+    },
+    {
+      "feature": "avg_monthly_spend",
+      "mean_abs_shap": 0.1278
+    },
+    {
+      "feature": "TotalCharges",
+      "mean_abs_shap": 0.1131
+    },
+    {
+      "feature": "MonthlyCharges",
+      "mean_abs_shap": 0.1128
+    },
+    {
+      "feature": "PaperlessBilling_No",
+      "mean_abs_shap": 0.0924
+    },
+    {
+      "feature": "MultipleLines_No",
+      "mean_abs_shap": 0.0895
+    },
+    {
+      "feature": "Contract_One year",
+      "mean_abs_shap": 0.0736
+    },
+    {
+      "feature": "StreamingMovies_Yes",
+      "mean_abs_shap": 0.0498
+    }
+  ]
+}
